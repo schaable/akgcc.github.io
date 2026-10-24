@@ -40,6 +40,23 @@ test('structural mismatch retains canonical Spanish and disables unsafe switchin
   assert.equal(result.problems[0].error.code, 'alignment');
 });
 
+test('surplus values are compatible but changing the visible option count breaks alignment', async () => {
+  const one = '[Decision(options="The usual, or...?",values="1;2;3")]\n[Predicate(references="1")]\nThe fastest, of course!';
+  const spanish = one.replace('The usual, or...?', '¿La de siempre, o...?');
+  assert.deepEqual(inspectScript(one).issues, [], 'only the visible answer is exercised');
+  assert.deepEqual(inspectScript(one + '\n[Decision(options="Yes",values="1")]\nNext').issues, [],
+    'unused values do not turn the next decision into a nested choice');
+  const aligned = await loadStory(source, { fetcher: fakeFetch({ '/es.txt': spanish, '/en.txt': one }) });
+  assert.deepEqual(Object.keys(aligned.scripts), ['es', 'en']);
+  const shared = one.replace('references="1"', 'references="1;2;3"');
+  for (const options of ['A;B', 'A;B;C']) {
+    const changed = shared.replace('The usual, or...?', options);
+    const mismatch = await loadStory(source, { fetcher: fakeFetch({ '/es.txt': shared, '/en.txt': changed }) });
+    assert.equal(mismatch.problems[0].error.code, 'alignment');
+    assert.deepEqual(Object.keys(mismatch.scripts), ['es']);
+  }
+});
+
 test('bad audio can be retried while dialogue remains usable', async () => {
   for (const audio of [503, 'not json', '[]', '{}']) {
     const result = await loadStory(source, { fetcher: fakeFetch({ './data/audio.json': audio }) });
@@ -78,16 +95,16 @@ test('every translation is discovered, enabled sources align, pinned originals m
   const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url)));
   const provenance = JSON.parse(await readFile(new URL('../sources/provenance.json', import.meta.url)));
   const translated = catalog.groups.flatMap((g) => g.stories).filter((s) => s.spanish);
-  assert.equal(translated.length, 113);
-  assert.equal(translated.filter((s) => s.vn).length, 113);
-  assert.equal(translated.filter((s) => !s.vn).length, 0);
+  assert.equal(translated.length, 140);
+  assert.equal(translated.filter((s) => s.vn).length, 140);
+  assert.deepEqual(translated.filter((s) => !s.vn).map((s) => s.id), []);
   for (const story of translated) {
     assert.ok(story.source.languages.es && story.source.languages.en);
     const english = await readFile(new URL('../' + story.source.languages.en, import.meta.url));
     assert.equal(createHash('sha256').update(english).digest('hex'), provenance.files[story.id]);
     assert.equal(story.vn, story.source.compatible.length > 0);
-    if (story.vn) assert.equal(story.source.aligned, true);
-    else assert.ok(story.source.issues.some((i) => i.code === 'unsupported'));
+    assert.equal(story.source.aligned, true);
+    assert.deepEqual(story.source.issues, []);
   }
 });
 

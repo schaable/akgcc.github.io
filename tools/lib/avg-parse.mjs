@@ -12,6 +12,7 @@
 //      [Character(...)] tag; NEVER on [characteraction(...)] (there name= is a
 //      stage position). Skipped when the value is an id (char_/avg_/npc_ prefix,
 //      or contains $ or #), a stage-position keyword, or a do-not-translate term.
+//      Bare speaker labels explicitly listed in glossary terms may contain #.
 //   3. text=      — ONLY on [Subtitle(...)] / [Sticker(...)].
 //   4. options=   — ONLY on [Decision(...)]; the parallel values= is never touched.
 
@@ -26,17 +27,20 @@ const POSITION_KEYWORDS = new Set([
 ]);
 
 // value looks like an internal id / reference rather than a display label
-function isIdLike(v) {
-  return /^(char_|avg_|npc_)/i.test(v) || v.includes("$") || v.includes("#");
+function isIdLike(v, allowHash = false) {
+  return /^(char_|avg_|npc_)/i.test(v) || v.includes("$") || (!allowHash && v.includes("#"));
 }
 
-function isTranslatableName(command, value, doNotTranslate) {
+function isTranslatableName(command, value, doNotTranslate, terms) {
   const cmd = command.toLowerCase();
   // only speaker tags and Character carry a human-facing name
   if (cmd !== "name" && cmd !== "name2" && cmd !== "character") return false;
   const v = value.trim();
   if (!v) return false;
-  if (isIdLike(v)) return false;
+  // A numbered display label such as "Mr. Yeti #1" is not an asset reference.
+  // Require explicit glossary coverage and keep Character asset rules unchanged.
+  const allowHash = (cmd === "name" || cmd === "name2") && Object.hasOwn(terms, v);
+  if (isIdLike(v, allowHash)) return false;
   if (POSITION_KEYWORDS.has(v.toLowerCase())) return false;
   if (doNotTranslate.has(v)) return false;
   return true;
@@ -46,6 +50,7 @@ function isTranslatableName(command, value, doNotTranslate) {
 // kind is one of "free" | "name" | "text" | "options".
 export function extractSegments(content, glossary = {}) {
   const doNotTranslate = new Set(glossary.doNotTranslate || []);
+  const terms = glossary.terms || {};
   const segments = [];
   const warnings = [];
 
@@ -105,7 +110,7 @@ export function extractSegments(content, glossary = {}) {
           line: lineNo,
         };
         if ((key === "name" || key === "name2") && attrAllowed) {
-          if (isTranslatableName(command, value, doNotTranslate)) {
+          if (isTranslatableName(command, value, doNotTranslate, terms)) {
             segments.push({ ...seg, kind: "name" });
           }
         } else if (key === "text" && (cmdLower === "subtitle" || cmdLower === "sticker")) {

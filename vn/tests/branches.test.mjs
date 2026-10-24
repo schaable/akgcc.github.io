@@ -62,6 +62,6 @@ test('all enabled bilingual stories agree on review boundaries without changing 
     if (story.id === 'obt/guide/beg/0_welcome_to_guide') assert.deepEqual(ranges.get(164), { divergent: true, joinLine: 183 });
     if (story.id === 'obt/main/level_main_04-01_beg') assert.equal(ranges.get(166).joinLine, es.at(-1).line + 1);
   }
-  assert.equal(choices, 46);
-  assert.equal(divergent, 24);
+  assert.equal(choices, 81);
+  assert.equal(divergent, 35);
 });

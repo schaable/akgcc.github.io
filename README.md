@@ -82,7 +82,13 @@ node tools/translate.mjs --apply --scope=main_NN   # splice translations into ga
 splices byte-preservingly — every `[Command(...)]` tag, id and `values=` is left
 untouched. It fails loudly rather than writing a half-translated file.
 
-Translated so far: Main Story Prologue and Chapters 1–5.
+Translated so far: Main Story Prologue and Chapters 1–6.
+Chapter 6 (Partial Necrosis) is complete: **all 27 scenes through 6-18**,
+including its three interludes, are playable in both readers. **6-1 and 6-5 have
+been reviewed**; **6-2–6-4 and 6-6–6-18 are awaiting review**. The user requested
+reviewing the remaining chapter together; translation now pauses before Chapter 7.
+For review: 6-13 retains the English contradiction about Patriot's son outliving
+him (source line 241), as explicitly requested; it has not been silently corrected.
 Chapter 5 includes all 17 story scenes through the 5-11 interlude
 (5-5 and 5-8 have no story scenes).
 Chapter 5 has been reviewed, including the 5-11 interlude.
@@ -110,7 +116,7 @@ Then open <http://localhost:8000/>.
 A separate visual novel reader is available at
 <http://localhost:8000/vn/> when running locally, or at `vn/` on the hosted site.
 Its library browses main-story chapters, side stories, vignettes, operator records,
-modules, and Integrated Strategies. **All 113 translated scenes** are now
+modules, and Integrated Strategies. **All 140 translated scenes** are now
 playable in Spanish and English, with separate saved progress for each chapter
 or collection. Story sources, cover art, audio mappings, and compatibility flags
 are generated from the translated scripts. Cut-ins, background animation, item

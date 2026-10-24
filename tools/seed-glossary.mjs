@@ -57,6 +57,34 @@ const CURATED_DNT = [
   "Simone", "Maggie", "Infy", "Rhine Lab", "Sami", "Northlands", "Bolívar", "Iberia",
   // Operational Intelligence: Among the Light and the Dust
   "Sargon",
+  // Chapter 6: Deadlock, historical names and publications
+  "Erik", "Lierland D.", "Piesberg", "Piesberg Parliamentary University",
+  "The Journal of Urban History", "Lin Kojui", "Kojui",
+  // Chapter 6: Misunderstandings
+  "Waang Saan",
+  // Chapter 6: Lost at Once (personal name and Ursus expression)
+  "Ivan", "Suka",
+  // Chapter 6: Festering Scars (names, Arts, race, and Lungmen expressions)
+  "Ah Chung", "Ah Yee", "Zongguan Bailei Zhengfa", "Lung", "puk gaai", "diu",
+  "Black Cloak", "Black Cloaks",
+  // Chapter 6: Who to Kill? (English name variants and Lungmen expressions)
+  "Lin Yühsia", "Lin Gray", "Diu ah", "Sei puk gaai syu ah",
+  // Chapter 6: Leave it Behind (personal names and unknown speaker variant)
+  "Eno", "Sasha", "Yelena", "Lyudmila", "????",
+  "Yeti Squad",
+  "Nesti", "Alex",
+  "Nine", "Only-1", "Yühsia",
+  "Rat King",
+  "Petrova", "Young", "Neidei", "neidei", "hou",
+  "Ilia", "Sergei", "Truth and Justice", "leng noi", "Draco",
+  "Na zdorovye",
+  "Adam", "Mishka", "Wendigo",
+  "Taihe",
+  "Yeti #1",
+  "Ah Ch'en",
+  "Ch'en Hui-chieh",
+  "Elders",
+  "Ancients",
   // lore proper nouns (Originium/Sarkaz stay verbatim; Oripathy/Infected are
   // translated — see CURATED_TERMS)
   "Originium", "Sarkaz", "Chi Xiao",
@@ -67,6 +95,11 @@ const CURATED_DNT = [
 // EN class name (from CLASS_MAPPING in js/util.js) -> Spanish, plus role/common-noun
 // labels the story uses as speaker names, plus lore common nouns.
 const CURATED_TERMS = {
+  "Imperial Guard": "Guardia Imperial",
+  "Infected Countermeasures Specialist": "Especialista en Contramedidas contra los Infectados",
+  "Mr. Yeti #1": "Señor Yeti #1",
+  "Receptionist": "Recepcionista",
+  "Elderly Male Voice": "Voz de un anciano",
   // classes
   Guard: "Guardia",
   Supporter: "Soporte",
@@ -95,8 +128,32 @@ const CURATED_TERMS = {
   Device: "Dispositivo",
   "Black Flow": "Corriente Negra",
   "Rhodes Island Operator": "Operador de Rhodes Island",
+  Pilot: "Piloto",
+  "Yeti Squad Member": "Miembro del Yeti Squad",
+  "Yeti Squad Member A": "Miembro del Yeti Squad A",
+  "Yeti Squad Member B": "Miembro del Yeti Squad B",
+  "Yeti Squad Member C": "Miembro del Yeti Squad C",
+  "Yeti Squad Member D": "Miembro del Yeti Squad D",
+  "Yeti Squad All Together": "Yeti Squad al unísono",
+  Lungmenite: "Habitante de Lungmen",
+  "Ursus Royal Guard": "Guardia Real de Ursus",
+  "Big Daddy": "Papá Grande",
+  "Frost Originium": "Originium gélido",
+  "Great Rebellion": "Gran Rebelión",
+  "Yeti Princess": "Princesa de los Yetis",
+  "Wintry Death": "Muerte Invernal",
   "Radio Operator": "Operador de radio",
   "Phantom Crossbowman": "Ballestero Fantasma",
+  "Special Inspection Unit": "Unidad Especial de Inspección",
+  "L. G. D. Officer": "Oficial de la L. G. D.",
+  "L. G. D. Operator": "Operador de la L. G. D.",
+  "L. G. D. Captain": "Capitán de la L. G. D.",
+  "L. G. D. Defender": "Defensor de la L. G. D.",
+  Censor: "Censora",
+  "The Great Rebellion": "La Gran Rebelión",
+  "Originium Transciever Beta": "transceptor de Originium Beta",
+  "Waang Saan Plaza": "plaza Waang Saan",
+  "Waang Saan Tower": "torre Waang Saan",
   // Chapter 5 transformed troops; preserve the progressive label corruption.
   "Mephisto's Guard": "Guardia de Mephisto",
   "ReUni N MemBr": "MiEMbR d ReUni N",
@@ -104,6 +161,7 @@ const CURATED_TERMS = {
   "Mephisto's hERd": "rEBaño de Mephisto",
   "Mephisto's HeRd": "ReBaño de Mephisto",
   "Mephisto's Herd": "Rebaño de Mephisto",
+  Herd: "Rebaño",
   Informant: "Informante",
   "Ursus Captain": "Capitán de Ursus",
   "Ursus Guard": "Guardia de Ursus",

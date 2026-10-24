@@ -11,8 +11,8 @@
 //                     byte-identical to the source; only free text and the
 //                     whitelisted name=/text=/options= values may differ.
 //   2. Placeholders -- no stray {TOKn} (un-converted) and no leftover NUL bytes.
-//   3. Decision arity -- `options=` must keep the same ';' count as its parallel
-//                     `values=`, or choices desync from their branch ids.
+//   3. Decision arity -- preserve the English option count and provide a value
+//                     for every option. Surplus source values are unused.
 //   4. Terms       -- no untranslated lore words left in the Spanish.
 //
 // Note on (1): some lines carry free text AFTER the closing ']' -- stage titles
@@ -102,12 +102,16 @@ for (const key of keys) {
   if (/\{TOK\d+\}/.test(es)) { strayTok++; console.log(`STRAY {TOKn} in ${key}`); }
   if (es.includes(NUL))      { strayNul++; console.log(`NUL bytes in ${key}`); }
 
-  for (const line of es.split(/\r?\n/)) {
+  const sourceLines = en.split(/\r?\n/);
+  for (const [index, line] of es.split(/\r?\n/).entries()) {
     const o = line.match(/options="([^"]*)"/);
     const v = line.match(/values="([^"]*)"/);
     if (!o || !v) continue;
     decisions++;
-    if (o[1].split(";").length !== v[1].split(";").length) {
+    const sourceOptions = sourceLines[index]?.match(/options="([^"]*)"/);
+    const optionCount = o[1].split(";").length;
+    if (!o[1] || !v[1] || optionCount > v[1].split(";").length
+      || !sourceOptions || optionCount !== sourceOptions[1].split(";").length) {
       decisionBad++;
       console.log(`DECISION ARITY ${key}: ${line.slice(0, 100)}`);
     }
@@ -124,6 +128,6 @@ console.log(
   `\nfiles: ${keys.length} | tag drift: ${drift} | stray {TOKn}: ${strayTok} | ` +
     `NUL: ${strayNul} | untranslated terms: ${terms}`,
 );
-console.log(`Decision lines: ${decisions} | option/value arity mismatches: ${decisionBad}`);
+console.log(`Decision lines: ${decisions} | invalid option counts: ${decisionBad}`);
 console.log(ok ? "PASS" : "FAIL");
 process.exit(ok ? 0 : 1);

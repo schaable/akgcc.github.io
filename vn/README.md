@@ -75,7 +75,7 @@ Some images still contain Chinese text baked into the artwork, even in the
 English snapshot; changing the reader language does not translate it. The
 placeholder remains a fallback for loading failures and future unmapped entries.
 
-**All 113 translated scenes** are enabled in Spanish and English:
+**All 140 translated scenes** are enabled in Spanish and English:
 
 | Collection | Playable / translated scenes |
 | --- | --- |
@@ -85,8 +85,19 @@ placeholder remains a fallback for loading failures and future unmapped entries.
 | Chapter 03 | 16 / 16 |
 | Chapter 04 | 20 / 20 |
 | Chapter 05 | 17 / 17 |
+| Chapter 06 (6-1 and 6-5 reviewed; remaining stages awaiting review) | 27 / 27 |
 | Children of Ursus | 7 / 7 |
 | Operational Intelligence | 7 / 7 |
+
+Both 6-2 scenes play in VN. The before-operation script has a single Doctor
+option with three values at line 198. Like the classic reader, VN uses only
+values paired with visible options; unused values do not create branches or
+valid saved answers. Both language scripts retain the original structure.
+Language alignment also checks the visible option count.
+
+The 6-8 source also uses `[Dialog ]` and `[daley(time=1)]`; VN accepts the whitespace and recognizes
+`daley` as the source spelling of `delay`. Both AVG files remain unchanged, and
+physical line references are preserved.
 
 The previously blocked 21 scenes now support their character cut-ins, background
 tweens, item overlays, and sound-channel stops. Untranslated stories remain in
@@ -118,7 +129,7 @@ page. Marking unread clears the position; starting a new reading restores its
 resume link. Earlier bookmarks remain available on their collection pages.
 
 The complete catalog is a checked-in snapshot (998 collections, 2,670 stories,
-113 local Spanish translations at generation time). No remote story-index
+140 local Spanish translations at generation time). No remote story-index
 downloads are required to browse it. The generator discovers translated scripts
 and enables scenes that pass command, branch, language, and audio checks.
 
@@ -308,7 +319,7 @@ seconds, while storage warnings remain visible. Editor errors stay inside the di
 | `characters.mjs` | Decoded character swaps, stable stage nodes and bounded sprite lookahead |
 | `portraits.mjs` | History portrait preloading, viewport loading and decoded reveal |
 | `storage.mjs` | Versioned grouped saves and legacy migration |
-| `sources/en/`, `sources/provenance.json` | 113 pinned English AVG scripts and their commit/checksums |
+| `sources/en/`, `sources/provenance.json` | 140 pinned English AVG scripts and their commit/checksums |
 | `tests/` | Parser/storage/catalog tests and Chromium integration checks |
 | `COMMANDS.md`, `tools/audit-commands.mjs` | Reproducible command inventory across local game data and pinned sources |
 
@@ -361,7 +372,7 @@ from stage codes: the catalog preserves the classic reader's ordering.
   story dispose all sounds, fades and delayed starts. Audio restores from the
   start of a loop, not an exact playback timestamp.
 
-The [command audit](COMMANDS.md) covers all 212 local gamedata scripts and 113
+The [command audit](COMMANDS.md) covers all 239 local gamedata scripts and 140
 pinned English counterparts. It found **12 additional command families**, all
 outside the translated corpus: character actions/slots, multiline/popup dialogue,
 subtitles/stickers, foreground/background effects, image rotation, and volume
@@ -441,7 +452,7 @@ contents.
 
 The source repository is `ArknightsAssets/ArknightsGamedata`, also used by
 `js/util.js`. The catalog tables were retrieved on 2026-10-16; the pinned English
-revision is recorded in `sources/provenance.json`. There are 91 audio entries,
+revision is recorded in `sources/provenance.json`. There are 93 audio entries,
 including direct `Sound_Beta_2/...` paths. Artwork/audio use the existing public
 asset CDNs with fallbacks. The root README's game-content ownership and unofficial
 fan-project notices apply here too.
@@ -451,7 +462,7 @@ fan-project notices apply here too.
 No dependencies are needed for the parser, catalog, and save tests:
 
 ```sh
-node --test vn/tests/*.test.mjs
+node --test vn/tests/*.test.mjs tools/tests/*.test.mjs
 ```
 
 Optional browser harnesses start/close their own local server, serve a GitHub
@@ -487,9 +498,9 @@ timed transitions, decoded audio, and autoplay. The navigation harness checks al
 six catalog categories, independent saves/migration, reload/Back/Forward,
 stale-load cancellation, teardown, all three new stories' complete selected-path
 text, remote images, and mobile layout. The loading harness checks a complete
-selected path through all
-113 enabled stories (10,631 dialogue lines), completion saves, language switching,
-303 unique images (including transient and alternate-branch artwork), and samples
+selected path through every enabled story; its previous 113-story run covered
+10,631 dialogue lines, completion saves, language switching,
+and 303 unique images (including transient and alternate-branch artwork), and samples
 from every migrated collection. It also simulates
 missing/failed languages, mismatched scripts, audio failures, unsupported scripts,
 and retry during reading. Set `VN_FAILURES_ONLY=1` to run just those failure cases.
@@ -531,7 +542,7 @@ Markdown format, and preservation of existing notes and reading progress.
 Branch marker tests cover branch ends, noted lines, highlighted Doctor choices in
 history, returning to a choice, unchanged Auto playback, exact bilingual notes,
 keyboard controls and desktop/mobile/fullscreen layouts. Unit tests validate
-boundaries in all 113 enabled stories and both languages, including shared passages
+boundaries in all 140 enabled stories and both languages, including shared passages
 between conditional blocks.
 The library harness checks one recent collection per category, continuation in
 all three library locations after manual/natural completion, stopping at the

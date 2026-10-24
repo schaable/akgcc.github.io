@@ -1,13 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parseScript, buildTimeline, validateProgress, speakerCharacter } from '../script.mjs';
+import { parseScript, buildTimeline, validateProgress, speakerCharacter, choiceReviewRanges } from '../script.mjs';
 import { characterId, imageURLs } from '../assets.mjs';
 
 const es = parseScript(await readFile(new URL('../../gamedata/es_ES/story/obt/guide/beg/0_welcome_to_guide.txt', import.meta.url), 'utf8'));
 const en = parseScript(await readFile(new URL('../sources/en/obt/guide/beg/0_welcome_to_guide.txt', import.meta.url), 'utf8'));
 const decisions = es.filter((item) => item.command === 'decision');
 const answersFor = (value) => Object.fromEntries(decisions.map((item) => [item.line, item.args.values.includes(';') ? value : '1']));
+
+test('bare directives accept trailing whitespace while retaining physical lines and quoted values', () => {
+  const commands = parseScript('\n[Dialog ]\n[ dIaLoG\t]\n[name=" Speaker "] Hello');
+  assert.deepEqual(commands, [
+    { command: 'dialog', args: {}, text: '', line: 2 },
+    { command: 'dialog', args: {}, text: '', line: 3 },
+    { command: 'line', args: { name: ' Speaker ' }, text: 'Hello', line: 4 },
+  ]);
+  const timeline = buildTimeline(commands);
+  assert.equal(timeline[0].line, 4);
+  assert.deepEqual(timeline[0].events.map(event => event.line), [2, 3]);
+  assert.equal(timeline.at(-1).kind, 'end');
+  assert.throws(() => parseScript('[Unknown ]'), /Unsupported directive/);
+});
+
+test('6-8 source spelling daley retains delay timing and bilingual alignment', async () => {
+  const parsed = [];
+  for (const path of ['../../gamedata/es_ES/story/obt/main/level_main_06-07_beg.txt',
+    '../sources/en/obt/main/level_main_06-07_beg.txt']) {
+    const source = await readFile(new URL(path, import.meta.url), 'utf8');
+    assert.equal(source.split('\n')[20], '[daley(time=1)]');
+    const commands = parseScript(source);
+    assert.deepEqual(commands.find(item => item.line === 21),
+      { command: 'delay', args: { time: '1' }, text: '', line: 21 });
+    const timeline = buildTimeline(commands);
+    assert.ok(timeline.flatMap(step => step.events).some(event => event.line === 21 && event.command === 'delay'));
+    parsed.push(commands.map(({ command, line, args }) => ({ command, line, values: args.values, references: args.references })));
+  }
+  assert.deepEqual(parsed[0], parsed[1]);
+});
 
 test('the complete bilingual prologue is aligned and every directive is recognized', () => {
   for (const script of [es, en]) {
@@ -43,6 +73,44 @@ test('unanswered and invalid decisions stop playback instead of leaking a branch
   const timeline = buildTimeline(es, answers);
   assert.equal(timeline.at(-1).line, decisions[2].line);
   assert.equal(timeline.filter((item) => item.kind === 'choice').length, 3);
+});
+
+test('6-2 keeps its single Doctor option, preserves source values and restores the same bilingual path', async () => {
+  const scripts = await Promise.all([
+    '../../gamedata/es_ES/story/obt/main/level_main_06-02_beg.txt',
+    '../sources/en/obt/main/level_main_06-02_beg.txt',
+  ].map(async (path) => parseScript(await readFile(new URL(path, import.meta.url), 'utf8'))));
+  for (const commands of scripts) {
+    const answers = Object.fromEntries(commands.filter((item) => item.command === 'decision').map((item) => [item.line, '1']));
+    const decision = commands.find((item) => item.line === 198);
+    assert.equal(decision.args.values, '1;2;3');
+    assert.equal(choiceReviewRanges(commands).has(198), false, 'one visible option has no branch review range');
+    const timeline = buildTimeline(commands, answers);
+    assert.deepEqual(timeline.find((step) => step.line === 198).options, [{ text: decision.args.options, value: '1' }]);
+    assert.equal(timeline.at(-1).kind, 'end');
+    assert.equal(timeline.find((step) => step.line === 201).speaker, 'Blaze');
+    for (const other of scripts) {
+      const restored = validateProgress(other, { line: 201, answers });
+      assert.equal(restored.timeline[restored.index].line, 201);
+      assert.deepEqual(restored.answers, answers);
+    }
+    for (const unused of ['2', '3']) {
+      const invalid = { ...answers, 198: unused };
+      assert.equal(buildTimeline(commands, invalid).at(-1).line, 198);
+      const restored = validateProgress(commands, { line: 201, answers: invalid });
+      assert.equal(restored.timeline.at(-1).line, 198);
+      assert.equal(Object.hasOwn(restored.answers, 198), false);
+    }
+  }
+});
+
+test('surplus values neither create branch markers nor become playable alternatives', () => {
+  const commands = parseScript(`[Decision(options="A;B",values="a;b;unused")]
+[Predicate(references="a;b")]
+Shared`);
+  assert.deepEqual([...choiceReviewRanges(commands)], [[1, { divergent: false, joinLine: 2 }]]);
+  for (const answer of ['a', 'b']) assert.equal(buildTimeline(commands, { 1: answer }).at(-2).text, 'Shared');
+  assert.equal(buildTimeline(commands, { 1: 'unused' }).at(-1).kind, 'choice');
 });
 
 test('skipped branch visuals never change the selected branch; snapshots are independent', () => {

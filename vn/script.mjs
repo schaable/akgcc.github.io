@@ -5,6 +5,7 @@ export const supportedCommands = new Set([
   'decision', 'predicate', 'delay', 'blocker', 'cameraeffect', 'camerashake',
   'playmusic', 'stopmusic', 'playsound', 'skiptothis', 'startbattle', 'tutorial', 'gotopage',
   'charactercutin', 'backgroundtween', 'showitem', 'hideitem', 'stopsound',
+  'daley', // Source spelling in 6-8; normalized to delay below.
 ]);
 
 export class ScriptError extends Error {
@@ -17,10 +18,11 @@ export function parseScript(source) {
   return source.split(/\r?\n/).flatMap((line, index) => {
     if (!line.trim()) return [];
     const match = /^(\[[^\]]+\])?(.*)$/.exec(line.trim());
-    const tag = match[1]?.slice(1, -1) || '';
+    const tag = match[1]?.slice(1, -1).trim() || '';
     const args = Object.fromEntries([...tag.matchAll(/(\w+)\s*=\s*(?:"([^"]*)"|([^,)]+))/g)]
       .map((m) => [m[1].toLowerCase(), m[2] ?? m[3].trim()]));
     let command = /^([\w]+)(?:\s*\(|$)/.exec(tag)?.[1].toLowerCase();
+    if (command === 'daley') command = 'delay';
     if (!command && 'delay' in args) {
       command = 'delay';
       args.time = args.delay;
@@ -30,12 +32,20 @@ export function parseScript(source) {
       throw new ScriptError('unsupported', `Unsupported directive at line ${index + 1}: ${tag}`, index + 1, command || tag);
     }
     if (command === 'decision') {
-      if (!args.options || !args.values || args.options.split(';').length !== args.values.split(';').length) {
+      if (!args.options || !args.values || args.options.split(';').length > args.values.split(';').length) {
         throw new ScriptError('invalid', `Invalid decision at line ${index + 1}`, index + 1, command);
       }
     }
     return [{ command, args, text: match[2].trim(), line: index + 1 }];
   });
+}
+
+// Like the classic reader, pair each visible option with its corresponding value.
+// Some originals retain surplus values; keep the source args intact but never
+// offer, restore or analyze those values as selectable answers.
+export function decisionOptions(args) {
+  const values = args.values.split(';');
+  return args.options.split(';').map((text, i) => ({ text, value: values[i] }));
 }
 
 const number = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
@@ -56,7 +66,7 @@ export function choiceReviewRanges(commands) {
   const ranges = new Map();
   for (const [index, choice] of commands.entries()) {
     if (choice.command !== 'decision') continue;
-    const values = choice.args.values.split(';');
+    const values = decisionOptions(choice.args).map((option) => option.value);
     if (values.length < 2) continue;
     let active = values, lastConditional = index;
     for (let i = index + 1; i < commands.length && commands[i].command !== 'decision'; i++) {
@@ -157,11 +167,10 @@ export function buildTimeline(commands, answers = {}) {
     }
     if (command === 'decision') {
       active = true;
-      const values = args.values.split(';');
-      const options = args.options.split(';').map((text, i) => ({ text, value: values[i] }));
+      const options = decisionOptions(args);
       answer = answers[item.line];
       append('choice', item, { options, answer });
-      if (!values.includes(answer)) return steps;
+      if (!options.some((option) => option.value === answer)) return steps;
       continue;
     }
     if (!active) continue;
@@ -191,7 +200,7 @@ export function validateProgress(commands, saved) {
   const answers = {};
   for (const item of commands.filter((c) => c.command === 'decision')) {
     const value = saved?.answers?.[item.line];
-    if (!item.args.values.split(';').includes(value)) break;
+    if (!decisionOptions(item.args).some((option) => option.value === value)) break;
     answers[item.line] = value;
   }
   const timeline = buildTimeline(commands, answers);

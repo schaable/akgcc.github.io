@@ -2,6 +2,7 @@
   "_note": "Auto-seeded by tools/seed-glossary.mjs. doNotTranslate = proper nouns kept verbatim; terms = fixed EN->ES translations. Edit `terms`/`overrides` and re-run seed (they are preserved). `overrides` key: '<file>::<segId>'.",
   "doNotTranslate": [
     "???",
+    "????",
     "'Blazing Sun'",
     "'Clip'",
     "'Double Lids'",
@@ -49,6 +50,7 @@
     "Ace",
     "Aciddrop",
     "Active Sarkaz Caster Crystal",
+    "Adam",
     "Adaptive Supply Component",
     "Adnachiel",
     "Advance Detector",
@@ -58,10 +60,14 @@
     "Ægirian Oscilloscope",
     "Aggini of Nila",
     "Agile Installation Module",
+    "Ah Ch'en",
+    "Ah Chung",
     "Ah Faat",
+    "Ah Yee",
     "Akafuyu",
     "Akkord",
     "Alanna",
+    "Alex",
     "Allerdale's Guard",
     "Alliance Chill Gust",
     "Alliance/Supportive Operator",
@@ -72,6 +78,7 @@
     "Amiya",
     "Amphibious Dock",
     "Ancient Statuegeist",
+    "Ancients",
     "Andreana",
     "Andrey",
     "Angelina",
@@ -158,6 +165,8 @@
     "Billboard",
     "Bimodule Robotic Arm",
     "Bison",
+    "Black Cloak",
+    "Black Cloaks",
     "Blacknight",
     "Blacksteel",
     "Blaze",
@@ -214,6 +223,7 @@
     "Ceobe",
     "Ceylon",
     "Ch'en",
+    "Ch'en Hui-chieh",
     "Ch'en the Dawnstreak",
     "Ch'en the Holungday",
     "Chamber of Treasures",
@@ -314,6 +324,8 @@
     "Discovery Casket",
     "Disguise Outfit",
     "Dispatch Module",
+    "diu",
+    "Diu ah",
     "Dive",
     "Dobermann",
     "Doc",
@@ -321,6 +333,7 @@
     "Doctor Hologram",
     "Dormant Heir",
     "Dorothy",
+    "Draco",
     "Drone Factory",
     "Dur-nar",
     "Durable Shield",
@@ -332,6 +345,7 @@
     "Earthspirit",
     "Ebenholz",
     "Ela",
+    "Elders",
     "Elite Caster Set",
     "Elite Defender Set",
     "Elite Sniper Set",
@@ -349,6 +363,7 @@
     "Energy Supply Station",
     "Enforcer",
     "Engineer's Hammer",
+    "Eno",
     "Entelechia",
     "Entitative Program",
     "Entitative Program Controller",
@@ -525,6 +540,7 @@
     "Hoshiguma",
     "Hoshiguma the Breacher",
     "Hot Drink Machine",
+    "hou",
     "HR File",
     "Hua Shui",
     "Humus",
@@ -544,6 +560,7 @@
     "Icebreaker Games Control",
     "Idle Exquisicart",
     "Ifrit",
+    "Ilia",
     "Illusion Reflector",
     "Illusory Mirror",
     "Impact Fence",
@@ -564,6 +581,7 @@
     "Iron Gourd",
     "Isbit High Ground",
     "Istina",
+    "Ivan",
     "Jackie",
     "Jam Wavelength",
     "Jammer",
@@ -620,6 +638,7 @@
     "Leizi",
     "Leizi the Thunderbringer",
     "Lemuen",
+    "leng noi",
     "Leonhardt",
     "Lessing",
     "Leto",
@@ -633,6 +652,8 @@
     "Lighting Ore Vein",
     "Lighting Prop",
     "Lin",
+    "Lin Gray",
+    "Lin Yühsia",
     "Ling",
     "Liskarm",
     "Loader",
@@ -646,9 +667,11 @@
     "Lucky Coin",
     "Lumen",
     "Lunacub",
+    "Lung",
     "Lungmen",
     "Luo Xiaohei",
     "Lutonada",
+    "Lyudmila",
     "M3 Armor",
     "M3 Claw",
     "M3 Cocoon Shell",
@@ -701,6 +724,7 @@
     "Mire Controller",
     "Misery",
     "Misha",
+    "Mishka",
     "Miss.Christine",
     "Mitm",
     "Mizuki",
@@ -735,6 +759,7 @@
     "Myrrh",
     "Myrtle",
     "Mystery Customer",
+    "Na zdorovye",
     "Nap Pod",
     "Narantuya",
     "Nasti",
@@ -744,7 +769,10 @@
     "Necrass",
     "Necrosis Matter",
     "Necrosis Transmitter",
+    "neidei",
+    "Neidei",
     "Neoplastic Shell",
+    "Nesti",
     "Nethersea Brand",
     "Neural Chain",
     "Neuronal Revival",
@@ -757,6 +785,7 @@
     "Nightwalker's Gear",
     "Nightwalker's Hook Module",
     "Nikola",
+    "Nine",
     "Nine-Colored Deer",
     "Noir Corne",
     "Northern Tundra Guerrillas",
@@ -775,6 +804,7 @@
     "Olden Pride",
     "Omni Umbrella",
     "Oni",
+    "Only-1",
     "Operation Kit",
     "Operations Station",
     "Orchid",
@@ -810,6 +840,7 @@
     "Performer Wang",
     "Perfumer",
     "Perfumer the Distilled",
+    "Petrova",
     "Phantom",
     "Phantom in the Mirror",
     "Phantomic Barrier",
@@ -866,6 +897,7 @@
     "Ptilopsis",
     "Public Phone Booth",
     "Pudding",
+    "puk gaai",
     "Pulse Defense Module",
     "Pumping Station",
     "Puppet Dancer",
@@ -894,6 +926,7 @@
     "Rare Rock Hammer",
     "Rare Spicy Pollen",
     "Rare Thale Calyx",
+    "Rat King",
     "Rathalos S Noir Corne",
     "Ray",
     "Reactive Armor Set",
@@ -975,6 +1008,7 @@
     "Sargonian Teaspresso",
     "Saria",
     "Sarkaz",
+    "Sasha",
     "Savage",
     "Sawing Harvester Hub",
     "Scavenger",
@@ -988,6 +1022,7 @@
     "Sealed Floor",
     "Security Forces Cooperation Agreement",
     "Security Talent Agreement",
+    "Sei puk gaai syu ah",
     "Self-Driving Cart Launchpoint",
     "Self-Driving Cart One-Way Road",
     "Self-Driving Recon Cart",
@@ -995,6 +1030,7 @@
     "Senshi",
     "Sensor Hub",
     "Sentry Post",
+    "Sergei",
     "Servant of Lamentation",
     "Sesa",
     "Set of Operation",
@@ -1093,6 +1129,7 @@
     "Stun Generator",
     "Stun Grenade",
     "Sui's Mountain",
+    "Suka",
     "Supplies Floater",
     "Supply Barge",
     "Supply Deck",
@@ -1111,6 +1148,7 @@
     "Tachanka",
     "Tactical Equipment Toolbox",
     "Tai Bo",
+    "Taihe",
     "Tal",
     "Talulah",
     "Taraxacum",
@@ -1164,6 +1202,7 @@
     "Treasure Chest",
     "Treasure Hunter",
     "Trench Test Subject",
+    "Truth and Justice",
     "Tsukinogi",
     "Tulip",
     "Tuning Node",
@@ -1224,6 +1263,7 @@
     "Weedy",
     "Wei Yenwu",
     "Welcome Mat",
+    "Wendigo",
     "Whislash",
     "Whisperain",
     "Wild Mane",
@@ -1248,11 +1288,17 @@
     "Yan",
     "Yanese Dagger",
     "Yato",
+    "Yelena",
+    "Yeti #1",
+    "Yeti Squad",
     "Yeti Squadron",
     "Yetis",
+    "Young",
     "Yu",
+    "Yühsia",
     "Zero-Stress Helper",
     "Zima",
+    "Zongguan Bailei Zhengfa",
     "Zuo Le",
     "Гум",
     "Зима",
@@ -1273,7 +1319,15 @@
     "Northlands",
     "Bolívar",
     "Iberia",
-    "Sargon"
+    "Sargon",
+    "Erik",
+    "Lierland D.",
+    "Piesberg",
+    "Piesberg Parliamentary University",
+    "The Journal of Urban History",
+    "Lin Kojui",
+    "Kojui",
+    "Waang Saan"
   ],
   "terms": {
     "Guard": "Guardia",
@@ -1373,7 +1427,37 @@
     "Laterano Notarial Hall": "Oficina Notarial de Laterano",
     "Medic Operator": "Operadora médica",
     "Device": "Dispositivo",
-    "Black Flow": "Corriente Negra"
+    "Black Flow": "Corriente Negra",
+    "Special Inspection Unit": "Unidad Especial de Inspección",
+    "L. G. D. Officer": "Oficial de la L. G. D.",
+    "Waang Saan Plaza": "plaza Waang Saan",
+    "Waang Saan Tower": "torre Waang Saan",
+    "Herd": "Rebaño",
+    "L. G. D. Captain": "Capitán de la L. G. D.",
+    "L. G. D. Defender": "Defensor de la L. G. D.",
+    "Censor": "Censora",
+    "The Great Rebellion": "La Gran Rebelión",
+    "Originium Transciever Beta": "transceptor de Originium Beta",
+    "Pilot": "Piloto",
+    "Yeti Squad Member": "Miembro del Yeti Squad",
+    "L. G. D. Operator": "Operador de la L. G. D.",
+    "Yeti Squad Member A": "Miembro del Yeti Squad A",
+    "Yeti Squad Member B": "Miembro del Yeti Squad B",
+    "Yeti Squad Member C": "Miembro del Yeti Squad C",
+    "Yeti Squad Member D": "Miembro del Yeti Squad D",
+    "Lungmenite": "Habitante de Lungmen",
+    "Yeti Squad All Together": "Yeti Squad al unísono",
+    "Ursus Royal Guard": "Guardia Real de Ursus",
+    "Big Daddy": "Papá Grande",
+    "Frost Originium": "Originium gélido",
+    "Great Rebellion": "Gran Rebelión",
+    "Yeti Princess": "Princesa de los Yetis",
+    "Wintry Death": "Muerte Invernal",
+    "Imperial Guard": "Guardia Imperial",
+    "Infected Countermeasures Specialist": "Especialista en Contramedidas contra los Infectados",
+    "Mr. Yeti #1": "Señor Yeti #1",
+    "Receptionist": "Recepcionista",
+    "Elderly Male Voice": "Voz de un anciano"
   },
   "overrides": {
     "obt/main/level_main_04-01_beg::s3": {
@@ -1647,6 +1731,110 @@
     "activities/act4d0/level_act4d0_st05::s99": {
       "source": "I'll make you move!",
       "translation": "¡Voy a hacer que te apartes!"
+    },
+    "obt/main/level_main_06-01_beg::s89": {
+      "source": "(Deep breath)",
+      "translation": "(Respira hondo)"
+    },
+    "obt/main/level_main_06-01_end::s65": {
+      "source": "Sigh...",
+      "translation": "Ay..."
+    },
+    "obt/main/level_main_06-01_end::s125": {
+      "source": "Hold!",
+      "translation": "¡Esperen!"
+    },
+    "obt/main/level_main_06-01_end::s131": {
+      "source": "Hold!",
+      "translation": "¡Esperen!"
+    },
+    "obt/main/level_main_06-02_beg::s0": {
+      "source": "第二关（后）",
+      "translation": "Etapa 2 (antes)"
+    },
+    "obt/main/level_main_06-02_beg::s54": {
+      "source": "...I do.",
+      "translation": "...Sí."
+    },
+    "obt/main/level_main_06-03_beg::s87": {
+      "source": "Right.",
+      "translation": "Entendido."
+    },
+    "obt/main/level_main_06-04_beg::s46": {
+      "source": "Yes, sir!",
+      "translation": "¡Sí, señor!"
+    },
+    "obt/main/level_main_06-04_beg::s170": {
+      "source": "Sir.",
+      "translation": "Señora."
+    },
+    "obt/main/level_main_06-07_beg::s105": {
+      "source": "Wait.",
+      "translation": "Esperen."
+    },
+    "obt/main/level_main_06-08_beg::s88": {
+      "source": "What's that?",
+      "translation": "¿De qué se trata?"
+    },
+    "obt/main/level_main_06-08_beg::s91": {
+      "source": "What is it?",
+      "translation": "¿Qué pasa?"
+    },
+    "obt/main/level_main_06-09_end::s99": {
+      "source": "Child",
+      "translation": "Niña"
+    },
+    "obt/main/level_main_06-09_end::s104": {
+      "source": "Child",
+      "translation": "Niña"
+    },
+    "obt/main/level_main_06-09_end::s106": {
+      "source": "Child",
+      "translation": "Niña"
+    },
+    "obt/main/level_main_06-09_end::s108": {
+      "source": "Child",
+      "translation": "Niña"
+    },
+    "obt/main/level_main_06-11_beg::s31": {
+      "source": "Are you sure?",
+      "translation": "¿Estás seguro?"
+    },
+    "obt/main/level_main_06-12_end::s65": {
+      "source": "Come.",
+      "translation": "Vamos."
+    },
+    "obt/main/level_main_06-12_end::s72": {
+      "source": "Right.",
+      "translation": "Entendido."
+    },
+    "obt/main/level_main_06-12_end::s75": {
+      "source": "Which?",
+      "translation": "¿Cuál?"
+    },
+    "obt/main/level_main_06-12_end::s83": {
+      "source": "What is it?",
+      "translation": "¿Qué pasa?"
+    },
+    "obt/main/level_main_06-12_end::s120": {
+      "source": "Right.",
+      "translation": "Cierto."
+    },
+    "obt/main/level_main_06-13_end::s114": {
+      "source": "It's open!",
+      "translation": "¡Ya se abrió!"
+    },
+    "obt/main/level_main_06-14_beg::s265": {
+      "source": "How about you?",
+      "translation": "¿Y tú?"
+    },
+    "obt/main/level_st_06-03::s108": {
+      "source": "Who?",
+      "translation": "¿Quiénes?"
+    },
+    "obt/main/level_st_06-03::s132": {
+      "source": "Right.",
+      "translation": "Cierto."
     }
   }
 }

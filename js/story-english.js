@@ -13,8 +13,12 @@ function createEnglishComparison(source, url, { prefix = "", renderText, onLayou
         }[command] || [];
         return tag.replace(/(name2?|text|options)\s*=\s*"([^"]*)"/gi, (match, attr, value) => {
             if (!allowed.includes(attr.toLowerCase())) return match;
+            // Numbered speaker labels (Mr. Yeti #1 / Señor Yeti #1) are text.
+            // Character fields and resource-like names still require exact IDs.
+            const numberedSpeaker = /^name2?$/.test(command) && /\s+#\d+$/.test(value);
             if (/^name2?$/i.test(attr) &&
-                (/^(char_|avg_|npc_)/i.test(value) || /[$#]/.test(value))) return match;
+                (/^(char_|avg_|npc_)/i.test(value) || value.includes("$") ||
+                    (value.includes("#") && !numberedSpeaker))) return match;
             return `${attr}="<TEXT>"`;
         }) + (line[2]?.trim() ? "<TEXT>" : "");
     };

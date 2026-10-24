@@ -1,8 +1,12 @@
-import { parseScript, buildTimeline } from './script.mjs';
+import { parseScript, buildTimeline, decisionOptions } from './script.mjs';
 
 // Keep source line numbers: saves and language switching use physical AVG lines.
 export function scriptSignature(commands) {
   return JSON.stringify(commands.map(({ text, args, ...item }) => ({ ...item,
+    // Counts were implicit when every value had an option. Record surplus-value
+    // decisions explicitly without invalidating fingerprints of existing saves.
+    ...(item.command === 'decision' && args.options.split(';').length < args.values.split(';').length
+      ? { optionCount: decisionOptions(args).length } : {}),
     args: Object.fromEntries(Object.entries(args).filter(([key]) =>
       key !== 'options' && !(item.command === 'line' && key === 'name'))),
   })));
@@ -20,7 +24,7 @@ export function inspectScript(source) {
     if (command === 'predicate') conditional = !!a.references && values.some((value) => !a.references.split(';').includes(value));
     if (command === 'decision') {
       if (conditional) issues.push({ code: 'unsupported', command, line, detail: 'Conditional or nested decisions' });
-      values = a.values.split(';'); conditional = false;
+      values = decisionOptions(a).map((option) => option.value); conditional = false;
     }
     // These variants need additional rendering work even when the tag is known.
     if ((a.yscale && a.xscale && a.yscale !== a.xscale)
@@ -49,8 +53,8 @@ export function inspectScript(source) {
   // AVG predicates here depend only on the most recent decision.
   if (!issues.length) try {
     const choices = commands.filter((c) => c.command === 'decision');
-    const answers = Object.fromEntries(choices.map((c) => [c.line, c.args.values.split(';')[0]]));
-    const paths = [answers, ...choices.flatMap((c) => c.args.values.split(';').slice(1).map((v) => ({ ...answers, [c.line]: v })))];
+    const answers = Object.fromEntries(choices.map((c) => [c.line, decisionOptions(c.args)[0].value]));
+    const paths = [answers, ...choices.flatMap((c) => decisionOptions(c.args).slice(1).map(({ value }) => ({ ...answers, [c.line]: value })))];
     for (const path of paths) {
       const timeline = buildTimeline(commands, path);
       if (!timeline.some((s) => s.kind === 'dialogue') || timeline.at(-1).kind !== 'end') throw new Error('Incomplete story path');

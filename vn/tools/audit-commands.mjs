@@ -21,7 +21,7 @@ for (const corpus of roots) {
   for (const file of sources) {
     const lines = (await readFile(file, 'utf8')).split(/\r?\n/);
     for (const [index, line] of lines.entries()) {
-      const match = /^\s*\[(\w+)(?:\s*\(|\])/.exec(line);
+      const match = /^\s*\[(\w+)(?:\s*\(|\s*\])/.exec(line);
       if (!match) continue; // Bare dialogue and [name=...] / [delay=...] shorthand.
       const name = match[1].toLowerCase();
       const data = commands.get(name) || { count: 0, translated: 0, example: null, args: new Set() };
