@@ -1835,6 +1835,38 @@
     "obt/main/level_st_06-03::s132": {
       "source": "Right.",
       "translation": "Cierto."
+    },
+    "obt/main/level_main_06-01_beg::s16": {
+      "source": "1. Control Reunion's movements within Lungmen. Complete under the direction of the L. G. D.",
+      "translation": "1. Controlar los movimientos de Reunion dentro de Lungmen. Completo bajo la dirección de la L. G. D."
+    },
+    "obt/main/level_main_06-01_beg::s17": {
+      "source": "2. Mop up Reunion's forces still in Lungmen. Complete under the direction of the L. G. D.",
+      "translation": "2. Acabar con las fuerzas de Reunion que aún permanecen en Lungmen. Completo bajo la dirección de la L. G. D."
+    },
+    "obt/main/level_main_06-01_beg::s18": {
+      "source": "3. Eliminate Reunion's operational commander, or their command influence. Complete under the direction of the L. G. D.",
+      "translation": "3. Eliminar al comandante de operaciones de Reunion o su influencia sobre las tropas. Completo bajo la dirección de la L. G. D."
+    },
+    "obt/main/level_main_06-01_beg::s19": {
+      "source": "4. Eliminate the Reunion Movement before they can withdraw to the slums. Complete under a joint L. G. D. and Rhodes Island operation.",
+      "translation": "4. Eliminar al movimiento Reunion antes de que pueda retirarse a los barrios bajos. Completo mediante una operación conjunta de la L. G. D. y Rhodes Island."
+    },
+    "obt/main/level_main_06-02_end::s28": {
+      "source": "Fine. If you keep staring at me like that, I'm pulling this cat over.",
+      "translation": "Muy bien. Si sigues mirándome así, no doy un paso más."
+    },
+    "obt/main/level_main_06-03_beg::s11": {
+      "source": "This is their city, they know it far better than us! Where did they come from? Where do they disappear to?! There's no way we can take them on with this few of us!",
+      "translation": "¡Esta es su ciudad, la conocen mucho mejor que nosotros! ¿De dónde salieron? ¡¿Dónde se meten?! ¡Somos demasiado pocos para enfrentarlos!"
+    },
+    "obt/main/level_main_06-05_end::s91": {
+      "source": "Hello? Are you there?! Stinking, shit-eating rat!!",
+      "translation": "¿Hola? ¿¡Sigues ahí!? ¡¡Rata apestosa comemierda!!"
+    },
+    "obt/main/level_main_06-09_end::s48": {
+      "source": "You could. We must get our remaining people out safely.",
+      "translation": "Pueden hacerlo. Debemos sacar al resto de nuestra gente de forma segura."
     }
   }
 }

@@ -56,10 +56,10 @@ Lungmen, nivel de la estructura de soporte, salida
 [ImageTween(xFrom=0, yFrom=0, xTo=20, yTo=0, xScale=1.1, yScale=1.1, duration=15, block=false)]
 L. G. D. y la farmacéutica Rhodes Island
 Campaña de búsqueda y destrucción en Lungmen - Fase final
-1. Controlar los movimientos de Reunion dentro de Lungmen. Completar bajo la dirección de la L. G. D.
-2. Acabar con las fuerzas de Reunion que aún permanecen en Lungmen. Completar bajo la dirección de la L. G. D.
-3. Eliminar al comandante de operaciones de Reunion o su influencia sobre las tropas. Completar bajo la dirección de la L. G. D.
-4. Eliminar al movimiento Reunion antes de que pueda retirarse a los barrios bajos. Completar mediante una operación conjunta de la L. G. D. y Rhodes Island.
+1. Controlar los movimientos de Reunion dentro de Lungmen. Completo bajo la dirección de la L. G. D.
+2. Acabar con las fuerzas de Reunion que aún permanecen en Lungmen. Completo bajo la dirección de la L. G. D.
+3. Eliminar al comandante de operaciones de Reunion o su influencia sobre las tropas. Completo bajo la dirección de la L. G. D.
+4. Eliminar al movimiento Reunion antes de que pueda retirarse a los barrios bajos. Completo mediante una operación conjunta de la L. G. D. y Rhodes Island.
 [Dialog]
 [Blocker(a=1, r=0,g=0, b=0, fadetime=0.6, block=true)]
 [Image(fadetime=0)]

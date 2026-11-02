@@ -56,7 +56,7 @@
 [Character(name="char_1505_frstar_1",name2="avg_npc_016",focus=2)]
 [name="Ballestero Fantasma"]  FrostNova, si fuera posible, nos gustaría luchar junto a los Yetis.
 [Character(name="char_1505_frstar_1",name2="avg_npc_016",focus=1)]
-[name="FrostNova"]  Pueden hacerlo. Debemos sacar a salvo a los nuestros que aún quedan.
+[name="FrostNova"]  Pueden hacerlo. Debemos sacar al resto de nuestra gente de forma segura.
 [name="FrostNova"]  Busquen una posición de tiro y esperen órdenes. Necesitaremos su apoyo en la batalla que se aproxima. No sabemos cuándo volverá a atacar el enemigo.
 [Character(name="char_1505_frstar_1",name2="avg_npc_016",focus=2)]
 [name="Ballestero Fantasma"]  ¡Entendido!

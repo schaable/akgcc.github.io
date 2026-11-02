@@ -87,6 +87,9 @@ Chapter 6 (Partial Necrosis) is complete: **all 27 scenes through 6-18**,
 including its three interludes, are playable in both readers. **6-1 and 6-5 have
 been reviewed**; **6-2–6-4 and 6-6–6-18 are awaiting review**. The user requested
 reviewing the remaining chapter together; translation now pauses before Chapter 7.
+Eight review corrections were applied on 2026-11-02 in 6-1, 6-2, 6-3, 6-5,
+and 6-10. The user approved Blaze's revised wording in 6-2 without the cat/car
+pun; Mephisto's wording in 6-3 and the remaining chapter review are still pending.
 For review: 6-13 retains the English contradiction about Patriot's son outliving
 him (source line 241), as explicitly requested; it has not been silently corrected.
 Chapter 5 includes all 17 story scenes through the 5-11 interlude

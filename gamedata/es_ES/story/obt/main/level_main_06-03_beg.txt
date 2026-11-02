@@ -19,7 +19,7 @@
 [name="Mephisto"]  ¡Soy el único capaz de usar estas Artes! ¡Y solo gracias a mis Artes podremos escapar!
 [name="Mephisto"]  Lo viste con tus propios ojos. ¡Si seguimos avanzando así, la L. G. D. nos matará a todos mucho antes de que lleguemos al túnel de escape en los barrios bajos!
 [name="Mephisto"]  ¿Alguna vez habías visto esas armas? ¡Nadie en Chernobog tenía armas así!
-[name="Mephisto"]  ¡Esta es su ciudad, la conocen mucho mejor que nosotros! ¿De dónde salieron? ¡¿Adónde desaparecen?! ¡Somos demasiado pocos para enfrentarlos!
+[name="Mephisto"]  ¡Esta es su ciudad, la conocen mucho mejor que nosotros! ¿De dónde salieron? ¡¿Dónde se meten?! ¡Somos demasiado pocos para enfrentarlos!
 [name="Mephisto"]  Los Ursus de Chernobog son demasiado débiles... Lungmen nos trata como si fuéramos un ejército, pero no lo somos. ¡Solo somos un grupo de personas con las mismas ideas que intenta sobrevivir!
 [Character(name="char_1508_Faust_1#1",name2="char_1507_Mephisto_1#3",focus=1)]
 [name="Faust"]  Baja la voz. La moral ya está bastante baja.

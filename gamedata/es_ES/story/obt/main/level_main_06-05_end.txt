@@ -157,7 +157,7 @@ Mientras tanto, al otro lado de los barrios bajos...
 [delay(time=1)]
 [Character(name="char_308_swire_1#6")]
 [name="Swire"]  ¿Eh?
-[name="Swire"]  ¿Hola? ¿¡Sigues ahí!? ¡¡Rata apestosa que come mierda!!
+[name="Swire"]  ¿Hola? ¿¡Sigues ahí!? ¡¡Rata apestosa comemierda!!
 [name="Swire"]  ¡Te atreves a colgarme! ¡Sei puk gaai syu ah! ¿¡¡Cómo te atreves a colgarme!!?
 [Dialog]
 [Character]

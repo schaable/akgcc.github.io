@@ -42,7 +42,7 @@
 [name="Blaze"]  Así que sacamos a los malos de la torre Waang Saan, los empujamos hacia un ataque de pinza, nos reunimos con Amiya y aplastamos a Reunion de una vez por todas. Pan comido, ¿no?
 [Character(name="char_017_homura_3#4")]
 [name="Blaze"]  ...Tú y tus caras. Ya te dije que estoy bien.
-[name="Blaze"]  Muy bien. Si sigues mirándome así, voy a estacionar a esta gata.
+[name="Blaze"]  Muy bien. Si sigues mirándome así, no doy un paso más.
 [name="Blaze"]  Agárrate fuerte.
 [Character(name="char_017_homura_3#5")]
 [name="Blaze"]  Eh... Mira allá.
