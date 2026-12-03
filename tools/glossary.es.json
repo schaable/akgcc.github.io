@@ -1867,6 +1867,30 @@
     "obt/main/level_main_06-09_end::s48": {
       "source": "You could. We must get our remaining people out safely.",
       "translation": "Pueden hacerlo. Debemos sacar al resto de nuestra gente de forma segura."
+    },
+    "obt/main/level_main_06-11_beg::s172": {
+      "source": "This is how we will help you against those special forces.",
+      "translation": "Así es como los ayudaremos contra esas fuerzas especiales."
+    },
+    "obt/main/level_main_06-13_end::s21": {
+      "source": "At least she didn't come around to a sneak attack. This one's on us.",
+      "translation": "Al menos no se decidió por un ataque sorpresa. La culpa de esto es nuestra."
+    },
+    "obt/main/level_st_06-02::s76": {
+      "source": "When I was eleven, I drew the black lot myself, but it didn't matter, they didn't care about the lottery anymore. They just want to abandon the whole mine.",
+      "translation": "Cuando tenía once, me tocó a mí, pero ya no importaba. A los guardias ya no les interesaba el sorteo. Solo querían abandonar toda la mina."
+    },
+    "obt/main/level_st_06-02::s156": {
+      "source": "His wife died young and he is survived by his son.",
+      "translation": "Su esposa murió prematuramente, y él y su hijo se apoyaban mutuamente para salir adelante."
+    },
+    "obt/main/level_st_06-02::s171": {
+      "source": "That monster of a stubborn old man with a fragile and porous heart.",
+      "translation": "Ese viejo terco parece un monstruo, pero tiene un corazón frágil y lleno de heridas."
+    },
+    "obt/main/level_st_06-02::s242": {
+      "source": "'No matter where, Reunion goes. No matter what, it does. We cannot, abandon it. To lose Reunion, is to lose, Infected conviction. Fight for: conviction.'",
+      "translation": "'No importa, adónde vaya Reunion. Ni lo que haga. No podemos, abandonarlo. Perder Reunion, es perder, la convicción de los Infectados. Luchar por: esa convicción'."
     }
   }
 }

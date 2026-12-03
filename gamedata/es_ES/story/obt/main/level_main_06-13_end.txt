@@ -34,7 +34,7 @@
 [Character(name="char_017_homura_3#5",name2="char_219_meteo_1",focus=1)] 
 [name="Blaze"]  Sabes, lo que acaba de decir no es propio de ella. Se le ocurrió demasiado rápido.
 [Character(name="char_017_homura_3#5",name2="char_219_meteo_1",focus=2)] 
-[name="Meteorite"]  Al menos no se decidió por un ataque por sorpresa. La culpa de esto es nuestra.
+[name="Meteorite"]  Al menos no se decidió por un ataque sorpresa. La culpa de esto es nuestra.
 [Character(name="char_017_homura_3#5",name2="char_219_meteo_1",focus=1)] 
 [name="Blaze"]  No exactamente. Si les tendiéramos una emboscada, los Yetis lucharían hasta la muerte.
 [name="Blaze"]  Estoy aquí para rescatarlos a todos, no para causar más bajas. Ella no renunció a conseguir la victoria que buscaba.

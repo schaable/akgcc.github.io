@@ -115,7 +115,7 @@ Niveles superiores de la estructura
 [name="FrostNova"]  Tal vez fueron los mineros lo que los enloqueció, y no la nieve. Y tal vez, para ellos, los Infectados no contaban como seres humanos.
 [name="FrostNova"]  Cuando tenía cinco años, a mis padres les tocó la marca negra.
 [name="FrostNova"]  Cuando tenía diez, a mi abuela le tocó la marca negra.
-[name="FrostNova"]  Cuando tenía once, me tocó a mí, pero ya no importaba. Habían dejado de preocuparse por el sorteo. Solo querían abandonar toda la mina.
+[name="FrostNova"]  Cuando tenía once, me tocó a mí, pero ya no importaba. A los guardias ya no les interesaba el sorteo. Solo querían abandonar toda la mina.
 [name="FrostNova"]  Para entonces, todos los Infectados adultos de las minas habían muerto, y las nuevas políticas del Emperador habían dejado las minas sin gente.
 [name="FrostNova"]  Siguiendo órdenes, los supervisores de Ursus se prepararon para ejecutar a los últimos Infectados.... Unos pocos niños enfermos.
 [name="FrostNova"]  Después derrumbarían las minas para convertirlas en fosas comunes para los infectados y encubrir sus pecados.
@@ -238,7 +238,7 @@ Sabe horriblemente picante.
 [Decision(options="¿Un soldado de Ursus que lucha por los Infectados?", values="1")]
 [Predicate(references="1")]
 [name="FrostNova"]  Si no crees todo lo que dice Ursus, verás que no es el único. Aunque solo hay uno al que los Infectados llaman 'Patriot'.
-[name="FrostNova"]  Su esposa murió joven y su hijo vivió más que él.
+[name="FrostNova"]  Su esposa murió prematuramente, y él y su hijo se apoyaban mutuamente para salir adelante.
 [name="FrostNova"]  Por cierto, es un Sarkaz. Y del clan más feroz de los Sarkaz. Aun así, su hijo se hizo académico, un académico Wendigo.... Tal vez el primero en la historia de Ursus.
 [name="FrostNova"]  Buldrokkas'tee contrajo Oripatía durante su última batalla.
 [name="FrostNova"]  Sus hombres lo ayudaron a ocultar la enfermedad, y él se lo ocultó todo incluso a su propio hijo. No quería arrastrarlo consigo, solo morir enfermo en algún rincón oscuro del mundo.
@@ -253,7 +253,7 @@ Sabe horriblemente picante.
 [name="FrostNova"]  La vieja bestia nunca me dijo una palabra de todo esto.
 [name="FrostNova"]  Probablemente sí me considere su hija. Pero también quiero que me cuente estas cosas él mismo, con sus propias palabras, a mí.
 [name="FrostNova"]  Lo supe todo por sus hombres. Pero Buldrokkas'tee no habla con nadie.
-[name="FrostNova"]  Ese monstruo de viejo terco, con un corazón frágil y lleno de agujeros.
+[name="FrostNova"]  Ese viejo terco parece un monstruo, pero tiene un corazón frágil y lleno de heridas.
 [name="FrostNova"]  Su equipo había pasado por cuatro minas antes de rescatarnos.
 [name="FrostNova"]  Los niños de esos cuatro campamentos no tuvieron nuestra suerte. Encontraron sus cuerpos enterrados en las minas derrumbadas, y la compañía de soldados que los ejecutó había desaparecido.
 [name="FrostNova"]  ¿Qué encontró en mí? ¿Cariño? ¿Redención? ¿O un poco de consuelo? No estoy segura.
@@ -335,7 +335,7 @@ Sabe horriblemente picante.
 [Predicate(references="1")]
 [name="FrostNova"]  ...Mi principal conflicto con Buldrokkas'tee está en su trabajo para proteger a la comunidad de Infectados.
 [name="FrostNova"]  'Reunion, primer nombre. En el que. Infectados, pueden confiar'.
-[name="FrostNova"]  'Sin importar adónde, vaya Reunion. Sin importar lo que, haga. No podemos, abandonarlo. Perder Reunion, es perder, convicción de Infectados. Luchar por: convicción'.
+[name="FrostNova"]  'No importa, adónde vaya Reunion. Ni lo que haga. No podemos, abandonarlo. Perder Reunion, es perder, la convicción de los Infectados. Luchar por: esa convicción'.
 [name="FrostNova"]  Eso dice el viejo. Eso cree el viejo.
 [Decision(options="¿Por qué haces tantas pausas al hablar?", values="1")]
 [Predicate(references="1")]

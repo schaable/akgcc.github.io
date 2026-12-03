@@ -202,7 +202,7 @@
 [Character(name="char_002_amiya_1#7")]
 [name="Amiya"]  Lo siento, oficial Ch'en. Pero... pero seremos testigos.
 [name="Amiya"]  La L. G. D. luchó con valentía, nadie puede negarlo. Lucharon por Lungmen, contra los invasores.
-[name="Amiya"]  Así los ayudaremos contra esas fuerzas especiales.
+[name="Amiya"]  Así es como los ayudaremos contra esas fuerzas especiales.
 [name="Amiya"]  Y por nosotros mismos... Debemos dejar constancia de cada batalla por los Infectados.
 [name="Amiya"]  De todas y cada una.
 [Character]

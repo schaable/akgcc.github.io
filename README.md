@@ -88,10 +88,18 @@ including its three interludes, are playable in both readers. **6-1 and 6-5 have
 been reviewed**; **6-2–6-4 and 6-6–6-18 are awaiting review**. The user requested
 reviewing the remaining chapter together; translation now pauses before Chapter 7.
 Eight review corrections were applied on 2026-11-02 in 6-1, 6-2, 6-3, 6-5,
-and 6-10. The user approved Blaze's revised wording in 6-2 without the cat/car
-pun; Mephisto's wording in 6-3 and the remaining chapter review are still pending.
-For review: 6-13 retains the English contradiction about Patriot's son outliving
-him (source line 241), as explicitly requested; it has not been silently corrected.
+and 6-10. Six further corrections from the supplied review were applied on
+2026-12-03 in 6-12, 6-13, and 6-15. Blaze's revised wording in 6-2 omits the
+cat/car pun. In 6-12, "Papá Grande" refers to Patriot, and the Yetis' pleas retain
+plural address because they are speaking to the Phantom Crossbowmen as a group.
+The 6-13 line about Patriot's family follows the
+[Chinese script](https://github.com/Kengxxiao/ArknightsGameData/blob/master/zh_CN/gamedata/story/obt/main/level_st_06-02.txt#L241),
+checked against the [Japanese version](https://shimadouma.github.io/astrhtml/main/chapter_06/stories/6-13.html):
+after his wife's early death, Patriot and his son relied on each other. The English
+"he is survived by his son" mistranslates this sentence; the son's death is
+recounted later in the scene.
+All fourteen corrections are pinned as scene-specific glossary overrides.
+The remaining chapter review is still pending.
 Chapter 5 includes all 17 story scenes through the 5-11 interlude
 (5-5 and 5-8 have no story scenes).
 Chapter 5 has been reviewed, including the 5-11 interlude.
