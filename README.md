@@ -1,154 +1,74 @@
 # Unofficial Arknights Story Reader — Spanish Fan Translations
 
-A static, client-side reader for unofficial, AI-assisted Spanish fan translations
-of Arknights story scripts, served at
-<https://schaable.github.io/arknights>.
+A static reader for AI-assisted Spanish fan translations of Arknights, forked
+from [akgcc.github.io](https://github.com/akgcc/akgcc.github.io).
 
-## Unofficial fan project
-
-This is an **unofficial, non-commercial fan translation**. Arknights and its
-original story content are the property of Hypergryph/Yostar and their respective
-rights holders. This project is not affiliated with, sponsored by, or endorsed by
-them.
-
-The Spanish translations are fan-made with AI assistance. The maintainer reviews
-and edits them after finishing each chapter. They are not official localizations.
-Please support Arknights through its official releases and channels.
-
-The repository's MIT license covers the reader software; it does not grant rights
-to Arknights story content, translations of that content, or third-party artwork,
-music, and other game assets. All rights to the underlying game content remain
-with their respective owners.
-
-## About this fork
-
-This is a trimmed fork of [akgcc.github.io](https://github.com/akgcc/akgcc.github.io):
-the other tools that lived in the upstream repo (CC clears, randomizer, recruit
-calculator, pull history, roguelike/shop lists, tier list, polls) have been removed so
-the site is just the story reader. This fork focuses on hosting **unofficial
-Spanish (`es_ES`) fan translations** of the Main Story.
-
-## How it works
-
-No build step and no backend — open `index.html` and the browser does the rest.
-
-- Story index tables and all media (portraits, backgrounds, audio, video) are fetched
-  from **remote** sources at runtime (see `ASSET_SOURCE` / `DATA_BASE` in `js/util.js`).
-- The only assets served from this repo are the page itself, its CSS/JS, Font Awesome,
-  and `gamedata/` — the translated script files.
-- Spanish is **local-first**: for `es_ES`, `js/story.js` tries
-  `gamedata/es_ES/story/<key>.txt` and falls back to the remote English script on a
-  miss, so untranslated stories still render (in English).
-- While reading a Spanish translation, click a dialogue box or its **translation
-  icon** to replace that box's Spanish text with the English original. Click again
-  to switch back. For dialogue choices, use the icon; answers remain selectable
-  in either language and the selected branch is preserved when switching.
-  The original loads once per scene, on demand. Comparison is unavailable if the
-  English script's structure no longer matches the translation.
-- The small **comment icon** beside each translation icon lets you save, edit,
-  or delete a review note and an optional replacement. Notes stay in this browser.
-  The **clipboard icon** beside the story selectors copies all saved notes with
-  their stage, scene, speaker, file lines, and English/Spanish text for pasting
-  into a review conversation. If clipboard access is unavailable, select and copy
-  the report from the dialog. If English cannot load, the note still saves with
-  its Spanish text and the report identifies the missing original. After sending
-  your review, use the **eraser icon** beside the clipboard to clear all saved
-  notes and remove their marks from the reader.
-- All local paths are **relative**, so the site works unchanged whether it's served at
-  the root (`http://localhost:8000/`) or under a subpath
-  (`https://schaable.github.io/arknights/`).
-
-## Layout
-
-| Path | What it is |
-| --- | --- |
-| `index.html` | the story reader page |
-| `css/`, `js/`, `webfonts/`, `images/` | front-end assets |
-| `gamedata/es_ES/story/**` | unofficial Spanish fan-translated story scripts |
-| `tools/` | the translation pipeline (see below) |
-
-## Translation
-
-`tools/` holds a tag-preserving translation pipeline (`translate.mjs` + `lib/`), a
-glossary (`glossary.es.json`) and a translation-memory cache (`tm.es.json`).
-
-```bash
-node tools/translate.mjs                           # dry-run: segment counts + glossary coverage
-node tools/translate.mjs --scope=main_NN --export batch.json   # untranslated segments
-node tools/translate.mjs --apply --scope=main_NN   # splice translations into gamedata/
-```
-
-`--apply` only calls a translation API for segments missing from `tm.es.json`, and it
-splices byte-preservingly — every `[Command(...)]` tag, id and `values=` is left
-untouched. It fails loudly rather than writing a half-translated file.
-
-Translated so far: Main Story Prologue and Chapters 1–6.
-Chapter 6 (Partial Necrosis) is complete: **all 27 scenes through 6-18**,
-including its three interludes, are playable in both readers. **6-1 and 6-5 have
-been reviewed**; **6-2–6-4 and 6-6–6-18 are awaiting review**. The user requested
-reviewing the remaining chapter together; translation now pauses before Chapter 7.
-Eight review corrections were applied on 2026-11-02 in 6-1, 6-2, 6-3, 6-5,
-and 6-10. Six further corrections from the supplied review were applied on
-2026-12-03 in 6-12, 6-13, and 6-15. Blaze's revised wording in 6-2 omits the
-cat/car pun. In 6-12, "Papá Grande" refers to Patriot, and the Yetis' pleas retain
-plural address because they are speaking to the Phantom Crossbowmen as a group.
-The 6-13 line about Patriot's family follows the
-[Chinese script](https://github.com/Kengxxiao/ArknightsGameData/blob/master/zh_CN/gamedata/story/obt/main/level_st_06-02.txt#L241),
-checked against the [Japanese version](https://shimadouma.github.io/astrhtml/main/chapter_06/stories/6-13.html):
-after his wife's early death, Patriot and his son relied on each other. The English
-"he is survived by his son" mistranslates this sentence; the son's death is
-recounted later in the scene.
-All fourteen corrections are pinned as scene-specific glossary overrides.
-The remaining chapter review is still pending.
-Chapter 5 includes all 17 story scenes through the 5-11 interlude
-(5-5 and 5-8 have no story scenes).
-Chapter 5 has been reviewed, including the 5-11 interlude.
-Operational Intelligence: "The Anonymous Ones' War", "Destroyer", "Sniper Training",
-"Survival Notorization", "After-class Homework", "Polaris", and "Among the Light
-and the Dust" are translated (all seven stories).
-"Among the Light and the Dust" is awaiting review.
-Five review corrections in "The Anonymous Ones' War" and "After-class Homework"
-are also awaiting confirmation.
+**[Classic reader](https://schaable.github.io/arknights/)** ·
+**[Visual novel reader](https://schaable.github.io/arknights/vn/)**
 
 ## Running locally
 
-Serve the repo root over `http://` (needed for `fetch`; also needs internet access for
-the remote game data):
+No build step or backend. Serve the repository root over HTTP:
 
 ```bash
-# from the repo root:
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>.
+Open <http://localhost:8000/> for the classic reader or
+<http://localhost:8000/vn/> for the visual novel reader. Internet access is
+required for remote game data and media.
 
-## Visual novel reader
+## Readers
 
-A separate visual novel reader is available at
-<http://localhost:8000/vn/> when running locally, or at `vn/` on the hosted site.
-Its library browses main-story chapters, side stories, vignettes, operator records,
-modules, and Integrated Strategies. **All 140 translated scenes** are now
-playable in Spanish and English, with separate saved progress for each chapter
-or collection. Story sources, cover art, audio mappings, and compatibility flags
-are generated from the translated scripts. Cut-ins, background animation, item
-overlays, and sound-channel stops are supported. Untranslated scenes still link
-to the classic reader, which remains the site's root page.
-See [vn/README.md](vn/README.md) for controls, scope, architecture, and tests.
+- **Classic:** reads Spanish scripts from `gamedata/es_ES/story/`, falling back
+  to English for untranslated stories.
+- **Visual novel:** plays all 140 translated scenes in Spanish and English,
+  with saved progress per chapter or collection. Other stories link to the
+  classic reader. See [vn/README.md](vn/README.md) for controls and development.
+- **Translation review:** use the translation icon to compare a line or choice
+  with its English original, and the comment icon to add a note or suggested
+  correction. Notes are saved in the browser and shared between readers. Use
+  the clipboard icon to export them or the eraser icon to clear them.
 
-### This website is made possible by the following projects:
+## Translation status
 
--   https://github.com/Aceship/AN-EN-Tags
--   https://github.com/Kengxxiao/ArknightsGameData
--   https://github.com/FortAwesome/Font-Awesome
--   https://arkwaifu.cc/
--   https://github.com/astral4/arkdata
--   https://github.com/hysts/anime-face-detector
+- **Main Story:** Prologue and Chapters 1–6 translated, including interludes.
+- **Children of Ursus:** all seven stories translated.
+- **Operational Intelligence:** all seven stories translated.
 
-### Support the upstream reader's developer
+## Translation tools
 
-These links support the upstream reader's software developer, not the creators or
-publishers of Arknights or this fork's Spanish translations.
+`tools/translate.mjs` uses `tools/glossary.es.json` and the translation memory
+`tools/tm.es.json`, preserving script tags, IDs, and choice values.
+Replace `NN` with the two-digit chapter number:
 
-[Sponsor them on Github](https://github.com/sponsors/NeverDecaf)
-or
-[Buy them some pulls](https://ko-fi.com/NeverDecaf)
+```bash
+node tools/translate.mjs --scope=main_NN                     # dry-run
+node tools/translate.mjs --scope=main_NN --export batch.json # missing segments
+node tools/translate.mjs --scope=main_NN --apply             # write translations
+```
+
+`--apply` calls the translation API only for segments missing from the cache
+and requires `ANTHROPIC_API_KEY` for those calls. It rejects incomplete
+translations before writing a script.
+
+## Credits and license
+
+This is an unofficial, non-commercial fan project, unaffiliated with
+Hypergryph/Yostar. Translations are AI-assisted and reviewed by the maintainer;
+they are not official localizations. The [MIT license](LICENSE) covers the reader
+software only. Arknights story content, its translations, and third-party assets
+are not covered; rights to the original content remain with their owners.
+
+Built on these projects and resources:
+
+- [Aceship / AN-EN-Tags](https://github.com/Aceship/AN-EN-Tags)
+- [ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData)
+- [Font Awesome](https://github.com/FortAwesome/Font-Awesome)
+- [Arkwaifu](https://arkwaifu.cc/)
+- [arkdata](https://github.com/astral4/arkdata)
+- [anime-face-detector](https://github.com/hysts/anime-face-detector)
+
+Support the upstream reader's developer:
+[GitHub Sponsors](https://github.com/sponsors/NeverDecaf) ·
+[Ko-fi](https://ko-fi.com/NeverDecaf).
