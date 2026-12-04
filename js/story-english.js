@@ -41,7 +41,7 @@ function createEnglishComparison(source, url, { prefix = "", renderText, onLayou
         return pending;
     };
     return {
-        attach(box, { indexes, field = "free" }) {
+        attach(box, { indexes, field = "free", speaker }) {
             const readText = (lines) => indexes.map((i) => {
                 if (field === "free") return lines[i][2] || "";
                 return new RegExp(`${field}\\s*=\\s*"([^"]*)"`, "i")
@@ -72,8 +72,8 @@ function createEnglishComparison(source, url, { prefix = "", renderText, onLayou
                 story,
                 field,
                 lines: indexes.map((i) => source.slice(prefix.length, sourceLines[i].index).split("\n").length),
-                speaker: box.classList.contains("doctor") ? "Doctor"
-                    : box.querySelector(".dialog-name")?.textContent.trim() || "Narración",
+                speaker: speaker ?? (box.classList.contains("doctor") ? "Doctor"
+                    : box.querySelector(".dialog-name")?.textContent.trim() || "Narración"),
                 spanish: readText(sourceLines),
                 sourceUrl: url,
                 getEnglish: async () => readText(await load()),

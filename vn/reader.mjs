@@ -6,6 +6,7 @@ import { reviewContext } from './review-data.mjs';
 import { createFullscreen } from './fullscreen.mjs';
 import { createCharacters } from './characters.mjs';
 import { createPortraits } from './portraits.mjs';
+import { choiceSpeaker } from './story-overrides.mjs';
 
 export function createPlayer({ preferences, t, store, review, onChange }) {
   const $ = (id) => document.getElementById(id);
@@ -332,6 +333,7 @@ export function createPlayer({ preferences, t, store, review, onChange }) {
   }
 
   const displayText = (text) => text.replace(/\{@nickname\}/gi, () => preferences.nickname.trim() || 'Doctor');
+  const choiceLabel = () => choiceSpeaker(story.id) === 'Doctor' ? 'Doctor' : t('speaker');
   function stopAuto() { auto = false; clearTimeout(autoTimer); updateControls(); }
   function scheduleAuto() {
     clearTimeout(autoTimer);
@@ -371,7 +373,7 @@ export function createPlayer({ preferences, t, store, review, onChange }) {
       $('replay').focus({ preventScroll: true });
       return;
     }
-    $('speaker').textContent = displayText(step.kind === 'choice' ? 'Doctor' : line?.args.name || '');
+    $('speaker').textContent = displayText(step.kind === 'choice' ? choiceLabel() : line?.args.name || '');
     $('speaker').lang = $('text').lang = $('choices').lang = language;
     fullText = step.kind === 'choice' ? t('choose') : displayText(line?.text ?? step.text);
     $('text').textContent = '';
@@ -512,12 +514,12 @@ export function createPlayer({ preferences, t, store, review, onChange }) {
       } else frame?.remove();
       const copy = button.querySelector('.history-copy');
       const name = copy.firstChild;
-      name.textContent = step.kind === 'choice' ? 'Doctor' : step.speaker || t('narration');
+      name.textContent = step.kind === 'choice' ? choiceLabel() : step.speaker || t('narration');
       const text = step.kind === 'choice' ? step.options.find((o) => o.value === step.answer)?.text || t('choose') : step.text;
       if (step.kind === 'choice') {
         button.classList.add('history-choice');
         button.title = t('historyChoice');
-        button.setAttribute('aria-label', `${t('historyChoice')}: Doctor. ${displayText(text)}`);
+        button.setAttribute('aria-label', `${t('historyChoice')}: ${choiceLabel()}. ${displayText(text)}`);
       }
       copy.lastChild.textContent = displayText(text);
       rows.push(button);

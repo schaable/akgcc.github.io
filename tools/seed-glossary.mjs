@@ -26,6 +26,18 @@ const EN_BASE =
 // Story-only NPCs / factions / proper nouns not in the playable character_table.
 // Kept verbatim in Spanish (the "keep English codenames" decision).
 const CURATED_DNT = [
+  "Andrey Fyodorovich Ostrovsky",
+  "Rublev",
+  "Confessarius",
+  "Londinium",
+  "Garcin",
+  "Taba",
+  "Valendan",
+  "Cautus",
+  "Theresa",
+  "Rim Billiton",
+  "Babel",
+  "Scar Market",
   // Prologue + Chapter 1 speaking NPCs
   "Ace", "Mephisto", "Talulah", "FrostNova", "Frostnova", "Skullshatterer",
   "Kal'tsit", "Closure", "Doctor", "Faust", "Patriot", "Scout",
@@ -95,6 +107,22 @@ const CURATED_DNT = [
 // EN class name (from CLASS_MAPPING in js/util.js) -> Spanish, plus role/common-noun
 // labels the story uses as speaker names, plus lore common nouns.
 const CURATED_TERMS = {
+  "Chernobog District Hospital": "Hospital Distrital de Chernobog",
+  "Waifish Child": "Niño frágil",
+  "Unyielding Child": "Niño obstinado",
+  "Sarkaz Messenger": "Mensajero Sarkaz",
+  "Determined Reunion Caster": "Hechicero decidido de Reunion",
+  "Talulah?": "¿Talulah?",
+  "Sarkaz Mercenary Leader": "Líder mercenario Sarkaz",
+  "Lake Valendan": "lago Valendan",
+  "Battle of the Mill": "Batalla del Molino",
+  "Speaker's Office": "Despacho del presidente",
+  "Sarkaz Captive": "Prisionero Sarkaz",
+  "Small Cautus": "Pequeña Cautus",
+  "Mercenary": "Mercenario",
+  "Sarkaz Warrior?": "¿Guerrero Sarkaz?",
+  "Sarkaz Warrior": "Guerrero Sarkaz",
+  "Disheveled Sarkaz Woman": "Mujer Sarkaz desaliñada",
   "Imperial Guard": "Guardia Imperial",
   "Infected Countermeasures Specialist": "Especialista en Contramedidas contra los Infectados",
   "Mr. Yeti #1": "Señor Yeti #1",

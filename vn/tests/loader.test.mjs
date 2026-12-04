@@ -95,8 +95,8 @@ test('every translation is discovered, enabled sources align, pinned originals m
   const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url)));
   const provenance = JSON.parse(await readFile(new URL('../sources/provenance.json', import.meta.url)));
   const translated = catalog.groups.flatMap((g) => g.stories).filter((s) => s.spanish);
-  assert.equal(translated.length, 140);
-  assert.equal(translated.filter((s) => s.vn).length, 140);
+  assert.equal(translated.length, 153);
+  assert.equal(translated.filter((s) => s.vn).length, 153);
   assert.deepEqual(translated.filter((s) => !s.vn).map((s) => s.id), []);
   for (const story of translated) {
     assert.ok(story.source.languages.es && story.source.languages.en);

@@ -22,7 +22,7 @@ required for remote game data and media.
 
 - **Classic:** reads Spanish scripts from `gamedata/es_ES/story/`, falling back
   to English for untranslated stories.
-- **Visual novel:** plays all 140 translated scenes in Spanish and English,
+- **Visual novel:** plays all 153 translated scenes in Spanish and English,
   with saved progress per chapter or collection. Other stories link to the
   classic reader. See [vn/README.md](vn/README.md) for controls and development.
 - **Translation review:** use the translation icon to compare a line or choice
@@ -35,6 +35,7 @@ required for remote game data and media.
 - **Main Story:** Prologue and Chapters 1–6 translated, including interludes.
 - **Children of Ursus:** all seven stories translated.
 - **Operational Intelligence:** all seven stories translated.
+- **Darknights Memoir:** all 13 scenes translated.
 
 ## Translation tools
 
@@ -47,6 +48,10 @@ node tools/translate.mjs --scope=main_NN                     # dry-run
 node tools/translate.mjs --scope=main_NN --export batch.json # missing segments
 node tools/translate.mjs --scope=main_NN --apply             # write translations
 ```
+
+For events and interludes outside the scope patterns, use `--keys` with the
+exact story keys (comma-separated), such as
+`--keys=activities/act9d0/level_act9d0_01_beg`.
 
 `--apply` calls the translation API only for segments missing from the cache
 and requires `ANTHROPIC_API_KEY` for those calls. It rejects incomplete

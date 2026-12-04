@@ -34,3 +34,26 @@ test('classic English comparison accepts numbered display labels and protects re
     await assert.rejects(pairedEnglish(spanish, english), /El original cambió/);
   });
 });
+
+test('classic Scout choice notes override the Doctor default without changing options or references', async () => {
+  const spanish = '[Decision(options="—Scout.;¿Acaso los mercenarios no usan nombres clave, Garcin?",values="1;2")]';
+  const english = '[Decision(options="—Scout.;Don\'t mercenaries also use codenames, Garcin?",values="1;2")]';
+  const context = vm.createContext({ fetch: async () => ({ ok: true, text: async () => english }),
+    document: { createElement: element } });
+  vm.runInContext(code, context);
+  const box = element();
+  box.classList.contains = (name) => name === 'doctor';
+  box.querySelectorAll = () => [element(), element()];
+  let note;
+  const comparison = context.createEnglishComparison(spanish, '/original.txt', {
+    renderText() {}, onLayout() {}, review: { attach(_, metadata) { note = metadata; } },
+    story: { key: 'activities/act9d0/level_act9d0_05_beg', code: 'DM-7' },
+  });
+  comparison.attach(box, { indexes: [0], field: 'options', speaker: 'Scout' });
+  assert.equal(note.speaker, 'Scout');
+  assert.equal(note.lines.join(','), '1');
+  assert.equal(note.spanish, '—Scout.;¿Acaso los mercenarios no usan nombres clave, Garcin?');
+  assert.equal(await note.getEnglish(), "—Scout.;Don't mercenaries also use codenames, Garcin?");
+  comparison.attach(box, { indexes: [0], field: 'options' });
+  assert.equal(note.speaker, 'Doctor');
+});

@@ -1327,7 +1327,19 @@
     "The Journal of Urban History",
     "Lin Kojui",
     "Kojui",
-    "Waang Saan"
+    "Waang Saan",
+    "Scar Market",
+    "Babel",
+    "Rim Billiton",
+    "Theresa",
+    "Cautus",
+    "Valendan",
+    "Taba",
+    "Garcin",
+    "Londinium",
+    "Confessarius",
+    "Rublev",
+    "Andrey Fyodorovich Ostrovsky"
   ],
   "terms": {
     "Guard": "Guardia",
@@ -1457,7 +1469,23 @@
     "Infected Countermeasures Specialist": "Especialista en Contramedidas contra los Infectados",
     "Mr. Yeti #1": "Señor Yeti #1",
     "Receptionist": "Recepcionista",
-    "Elderly Male Voice": "Voz de un anciano"
+    "Elderly Male Voice": "Voz de un anciano",
+    "Disheveled Sarkaz Woman": "Mujer Sarkaz desaliñada",
+    "Sarkaz Warrior": "Guerrero Sarkaz",
+    "Sarkaz Warrior?": "¿Guerrero Sarkaz?",
+    "Mercenary": "Mercenario",
+    "Small Cautus": "Pequeña Cautus",
+    "Sarkaz Captive": "Prisionero Sarkaz",
+    "Speaker's Office": "Despacho del presidente",
+    "Battle of the Mill": "Batalla del Molino",
+    "Lake Valendan": "lago Valendan",
+    "Sarkaz Mercenary Leader": "Líder mercenario Sarkaz",
+    "Talulah?": "¿Talulah?",
+    "Determined Reunion Caster": "Hechicero decidido de Reunion",
+    "Sarkaz Messenger": "Mensajero Sarkaz",
+    "Unyielding Child": "Niño obstinado",
+    "Waifish Child": "Niño frágil",
+    "Chernobog District Hospital": "Hospital Distrital de Chernobog"
   },
   "overrides": {
     "obt/main/level_main_04-01_beg::s3": {
@@ -1891,6 +1919,30 @@
     "obt/main/level_st_06-02::s242": {
       "source": "'No matter where, Reunion goes. No matter what, it does. We cannot, abandon it. To lose Reunion, is to lose, Infected conviction. Fight for: conviction.'",
       "translation": "'No importa, adónde vaya Reunion. Ni lo que haga. No podemos, abandonarlo. Perder Reunion, es perder, la convicción de los Infectados. Luchar por: esa convicción'."
+    },
+    "activities/act9d0/level_act9d0_03_beg::s138": {
+      "source": "What about you?",
+      "translation": "¿Y tú?"
+    },
+    "activities/act9d0/level_act9d0_04_beg::s33": {
+      "source": "Stop.",
+      "translation": "Ya basta."
+    },
+    "activities/act9d0/level_act9d0_05_end::s39": {
+      "source": "I'm not sure...",
+      "translation": "No estoy seguro..."
+    },
+    "activities/act9d0/level_act9d0_05_end::s28": {
+      "source": "Are you saying that...",
+      "translation": "¿Estás diciendo que...?"
+    },
+    "activities/act9d0/level_act9d0_06_end::s8": {
+      "source": "...I do.",
+      "translation": "...Sí, lo entiendo."
+    },
+    "activities/act9d0/level_act9d0_01_end::s68": {
+      "source": "Why's that?",
+      "translation": "¿Por qué?"
     }
   }
 }

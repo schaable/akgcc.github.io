@@ -1,3 +1,5 @@
+import { choiceSpeaker } from './story-overrides.mjs';
+
 // Shared on-disk contract with the classic reader's js/story-review.js.
 export const REVIEW_KEY = 'arknights.translationReviews.v1';
 export const reviewId = (key, field, lines) => JSON.stringify([key, field, lines]);
@@ -43,7 +45,7 @@ export function reviewContext({ story, step, sources, sourceUrl,
   if (!sources?.es || !['dialogue', 'choice'].includes(step?.kind)) return null;
   const field = step.kind === 'choice' ? 'options' : 'free', lines = [step.line];
   const spanishLine = sources.es.split(/\r?\n/)[step.line - 1];
-  const speaker = step.kind === 'choice' ? 'Doctor' : /\[name\s*=\s*"([^"]*)"/i.exec(spanishLine)?.[1] || 'Narración';
+  const speaker = step.kind === 'choice' ? choiceSpeaker(story.id) : /\[name\s*=\s*"([^"]*)"/i.exec(spanishLine)?.[1] || 'Narración';
   return { id: reviewId(story.id, field, lines), story: { key: story.id, name: story.title, code: story.code || '' },
     field, lines, speaker, spanish: sourceField(sources.es, step.line, field), sourceUrl,
     english: sources.en ? sourceField(sources.en, step.line, field) : null,

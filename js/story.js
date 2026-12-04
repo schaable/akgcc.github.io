@@ -1612,7 +1612,10 @@ async function genStory(data, avatars = []) {
                         scrollFunction(true); // changing decision can change scene sizes so clear cache
                     };
                 });
-                englishComparison?.attach(txt, { indexes: [currentLineIndex], field: "options" });
+                englishComparison?.attach(txt, {
+                    indexes: [currentLineIndex], field: "options",
+                    speaker: key === "activities/act9d0/level_act9d0_05_beg" ? "Scout" : undefined,
+                });
                 return dialog;
             }
             function renderDialogText(blocktxt, dialogLine) {

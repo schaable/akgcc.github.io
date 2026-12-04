@@ -91,3 +91,23 @@ test('the loader exposes only structurally compatible raw sources for review', a
   assert.deepEqual(mismatch.sources, { es });
   assert.equal(mismatch.problems[0].error.code, 'alignment');
 });
+
+test('Darknights DM-7 choices belong to Scout and retain their source references', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const id = 'activities/act9d0/level_act9d0_05_beg';
+  const sources = {
+    es: await readFile(new URL(`../../gamedata/es_ES/story/${id}.txt`, import.meta.url), 'utf8'),
+    en: await readFile(new URL(`../sources/en/${id}.txt`, import.meta.url), 'utf8'),
+  };
+  const scout = { id, title: 'Cracked', code: 'DM-7' };
+  const decisions = parseScript(sources.es).filter((c) => c.command === 'decision');
+  assert.deepEqual(decisions.map((c) => c.line), [16, 23, 34, 38]);
+  for (const command of decisions) {
+    const review = reviewContext({ story: scout, step: { kind: 'choice', line: command.line }, sources, sourceUrl: '/pinned.txt' });
+    assert.equal(review.speaker, 'Scout');
+    assert.equal(review.id, reviewId(id, 'options', [command.line]));
+    assert.equal(review.spanish, command.args.options);
+    assert.equal(review.english, parseScript(sources.en).find((c) => c.line === command.line).args.options);
+    assert.match(exportReviews([review]), /DM-7 · Antes del combate · Scout/);
+  }
+});

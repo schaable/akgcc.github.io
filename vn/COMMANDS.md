@@ -8,10 +8,10 @@ distinct stories. Dialogue and argument-only shorthand tags are excluded.
 | Corpus | Scripts |
 | --- | ---: |
 | `gamedata/en_US/story` | 33 |
-| `gamedata/es_ES/story` | 140 |
+| `gamedata/es_ES/story` | 153 |
 | `gamedata/ja_JP/story` | 33 |
 | `gamedata/ko_KR/story` | 33 |
-| `vn/sources/en` | 140 |
+| `vn/sources/en` | 153 |
 
 The translated corpus exercises all five newly implemented commands:
 `charactercutin`, `backgroundtween`, `showitem`, `hideitem`, `stopsound`.
@@ -21,40 +21,40 @@ command family; compatibility checks can still reject unimplemented variants.
 
 | Command | Status | All occurrences | Spanish occurrences | Example |
 | --- | --- | ---: | ---: | --- |
-| `background` | Supported | 1464 | 513 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:6` |
+| `background` | Supported | 1586 | 574 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:6` |
 | `backgroundtween` | Supported | 17 | 4 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:726` |
 | `bgeffect` | Needs scene validation | 48 | 0 | `gamedata/en_US/story/activities/act24side/level_act24side_05_end.txt:267` |
-| `blocker` | Supported | 7457 | 2194 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:5` |
-| `cameraeffect` | Supported | 105 | 36 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st05.txt:152` |
-| `camerashake` | Supported | 1844 | 415 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:20` |
-| `character` | Supported | 31104 | 8568 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:17` |
+| `blocker` | Supported | 7961 | 2446 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:5` |
+| `cameraeffect` | Supported | 109 | 38 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st05.txt:152` |
+| `camerashake` | Supported | 1926 | 456 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:20` |
+| `character` | Supported | 33386 | 9709 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:17` |
 | `characteraction` | Needs scene validation | 924 | 0 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:94` |
 | `charactercutin` | Supported | 132 | 63 | `gamedata/en_US/story/activities/act24side/level_act24side_07_beg.txt:552` |
 | `charslot` | Needs scene validation | 333 | 0 | `gamedata/en_US/story/activities/act24side/level_act24side_05_end.txt:61` |
 | `daley` | Supported | 2 | 1 | `gamedata/es_ES/story/obt/main/level_main_06-07_beg.txt:21` |
-| `decision` | Supported | 426 | 213 | `gamedata/es_ES/story/activities/act10d5/level_act10d5_st06.txt:9` |
-| `delay` | Supported | 5420 | 847 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:4` |
-| `dialog` | Supported | 5261 | 1330 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:3` |
+| `decision` | Supported | 434 | 217 | `gamedata/es_ES/story/activities/act10d5/level_act10d5_st06.txt:9` |
+| `delay` | Supported | 5606 | 940 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:4` |
+| `dialog` | Supported | 5607 | 1503 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:3` |
 | `effect` | Needs scene validation | 369 | 0 | `gamedata/en_US/story/activities/act24side/level_act24side_04_end.txt:163` |
 | `gotopage` | Supported | 2 | 1 | `gamedata/es_ES/story/obt/guide/beg/2_guide_to_home.txt:171` |
-| `header` | Supported | 379 | 140 | `gamedata/en_US/story/activities/act13mini/level/act13mini_sub1-1_a.txt:1` |
+| `header` | Supported | 405 | 153 | `gamedata/en_US/story/activities/act13mini/level/act13mini_sub1-1_a.txt:1` |
 | `hideitem` | Supported | 4 | 2 | `gamedata/es_ES/story/activities/act10d5/level_act10d5_st02.txt:55` |
-| `image` | Supported | 882 | 330 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:728` |
+| `image` | Supported | 950 | 364 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:728` |
 | `imagerotate` | Needs scene validation | 9 | 0 | `gamedata/en_US/story/activities/act24side/level_act24side_03_beg.txt:259` |
-| `imagetween` | Supported | 193 | 65 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:729` |
+| `imagetween` | Supported | 207 | 72 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:729` |
 | `multiline` | Needs scene validation | 117 | 0 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:19` |
 | `musicvolume` | Needs scene validation | 9 | 0 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st02.txt:540` |
-| `playmusic` | Supported | 747 | 222 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:8` |
-| `playsound` | Supported | 4269 | 651 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:14` |
+| `playmusic` | Supported | 817 | 257 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:8` |
+| `playsound` | Supported | 4407 | 720 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:14` |
 | `popupdialog` | Needs scene validation | 72 | 0 | `gamedata/en_US/story/activities/act13mini/level/act13mini_sub1-1_a.txt:2` |
-| `predicate` | Supported | 622 | 311 | `gamedata/es_ES/story/activities/act10d5/level_act10d5_st06.txt:10` |
+| `predicate` | Supported | 634 | 317 | `gamedata/es_ES/story/activities/act10d5/level_act10d5_st06.txt:10` |
 | `showitem` | Supported | 2 | 1 | `gamedata/es_ES/story/activities/act10d5/level_act10d5_st02.txt:53` |
 | `skiptothis` | Supported | 4 | 2 | `gamedata/es_ES/story/obt/guide/beg/0_welcome_to_guide.txt:331` |
 | `soundvolume` | Needs scene validation | 3 | 0 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st05.txt:190` |
 | `startbattle` | Supported | 2 | 1 | `gamedata/es_ES/story/obt/guide/beg/0_welcome_to_guide.txt:332` |
 | `sticker` | Needs scene validation | 21 | 0 | `gamedata/en_US/story/activities/act24side/level_act24side_05_beg.txt:76` |
 | `stickerclear` | Needs scene validation | 6 | 0 | `gamedata/en_US/story/activities/act24side/level_act24side_05_beg.txt:79` |
-| `stopmusic` | Supported | 622 | 101 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:2` |
+| `stopmusic` | Supported | 708 | 144 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st01.txt:2` |
 | `stopsound` | Supported | 31 | 2 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st04.txt:33` |
 | `subtitle` | Needs scene validation | 189 | 0 | `gamedata/en_US/story/activities/act13mini/level_act13mini_st04.txt:564` |
 | `tutorial` | Supported | 2 | 1 | `gamedata/es_ES/story/obt/guide/beg/0_welcome_to_guide.txt:333` |
